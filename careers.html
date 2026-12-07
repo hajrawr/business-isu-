@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Pixel Vault</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #100B20;
+      color: #FFFFFF;
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      background: #17102D;
+      border-bottom: 1px solid #4C1D95;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #C084FC;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 25px;
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 43px;
+      height: 43px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #D1D5DB;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #C084FC;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 8% 85px;
+      background:
+        radial-gradient(ellipse at top, #4C1D95 0%, #21113E 42%, #100B20 78%);
+    }
+
+    .eyebrow {
+      color: #C084FC;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: #C084FC;
+    }
+
+    .hero p {
+      color: #D1D5DB;
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .section {
+      padding: 75px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #B9B2C9;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .opportunities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #1B1430;
+      border: 1px solid #39245C;
+      border-radius: 17px;
+      padding: 28px;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #A855F7;
+    }
+
+    .card .icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #C084FC;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #D1D5DB;
+      font-size: 14px;
+    }
+
+    .purple-section {
+      background: #1B1430;
+    }
+
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .perk {
+      padding: 22px;
+      background: #100B20;
+      border-radius: 13px;
+      border-left: 3px solid #A855F7;
+    }
+
+    .perk h3 {
+      color: #C084FC;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .perk p {
+      color: #D1D5DB;
+      font-size: 14px;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 75px 8%;
+      background: linear-gradient(120deg, #4C1D95, #21113E);
+    }
+
+    .closing h2 {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .closing p {
+      color: #E9D5FF;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #0B0715;
+      color: #A9A1B8;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #C084FC;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 17px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 75px 6%;
+      }
+
+      .section {
+        padding: 55px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 23C10 23 7 31 5 43C4 51 10 54 15 49L23 41H41L49 49C54 54 60 51 59 43C57 31 54 23 46 23H18Z"
+          stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M19 29V39M14 34H24M43 32H43.1M49 38H49.1"
+          stroke="#C084FC" stroke-width="4" stroke-linecap="round"/>
+        <path d="M8 17C3 13 3 9 7 5M56 17C61 13 61 9 57 5"
+          stroke="#C084FC" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      PIXEL VAULT
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="careers.html" class="active">Careers</a>
+      <a href="media.html">Advertisement & Pitch</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">JOIN THE TEAM</div>
+    <h1>YOUR NEXT LEVEL <span>STARTS HERE.</span></h1>
+    <p>
+      At Pixel Vault, gaming brings people together.
+      We want a team of creative, welcoming, and passionate
+      people who want to grow while doing what they love.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="eyebrow">OPPORTUNITIES FOR EVERYONE</div>
+      <h2>There's a Place for You Here.</h2>
+      <p>
+        We believe a great team is made up of people with
+        different experiences, skills, and perspectives.
+      </p>
+    </div>
+
+    <div class="opportunities">
+
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Students & Young Workers</h3>
+        <p>
+          Gain valuable work experience through entry-level
+          positions, student internships, and opportunities
+          to develop communication, teamwork, and customer
+          service skills.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">💼</div>
+        <h3>Experienced Workers</h3>
+        <p>
+          Bring your knowledge and leadership skills to the
+          team. Experienced employees can help train others,
+          take on leadership roles, and contribute new ideas.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌎</div>
+        <h3>Newcomers & Immigrants</h3>
+        <p>
+          We welcome applicants from different backgrounds.
+          Our goal is to create an inclusive workplace where
+          everyone has the chance to contribute, learn, and
+          feel respected.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section purple-section">
+    <div class="section-heading">
+      <div class="eyebrow">LEARN. GROW. LEVEL UP.</div>
+      <h2>Build Your Future With Us.</h2>
+      <p>
+        We want employees to feel supported as they develop
+        their skills and explore new opportunities.
+      </p>
+    </div>
+
+    <div class="opportunities">
+
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Mentorship</h3>
+        <p>
+          New employees can learn from experienced team
+          members through guidance, feedback, and hands-on
+          training.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>Training & Development</h3>
+        <p>
+          Employees can build skills in retail, technology,
+          inventory management, online sales, and customer
+          service.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Career Growth</h3>
+        <p>
+          As the business grows, employees may have the
+          opportunity to take on more responsibility and
+          move into leadership positions.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="eyebrow">THE PIXEL VAULT EXPERIENCE</div>
+      <h2>Work Should Work for You.</h2>
+      <p>
+        A positive workplace means supporting employees
+        both inside and outside the store.
+      </p>
+    </div>
+
+    <div class="perks">
+
+      <div class="perk">
+        <h3>⏰ Flexible Scheduling</h3>
+        <p>
+          Flexible shift options designed to help employees
+          balance work, school, and personal responsibilities.
+        </p>
+      </div>
+
+      <div class="perk">
+        <h3>🎮 Employee Discounts</h3>
+        <p>
+          Proposed staff discounts on eligible games,
+          collectibles, and official merchandise.
+        </p>
+      </div>
+
+      <div class="perk">
+        <h3>💜 Inclusive Environment</h3>
+        <p>
+          A respectful workplace where different backgrounds,
+          ideas, and experiences are valued.
+        </p>
+      </div>
+
+      <div class="perk">
+        <h3>📈 Skill Development</h3>
+        <p>
+          Opportunities to strengthen communication,
+          problem-solving, teamwork, and leadership skills.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section purple-section">
+    <div class="section-heading">
+      <div class="eyebrow">MORE THAN BUSINESS</div>
+      <h2>Giving Back to Our Community.</h2>
+      <p>
+        Pixel Vault aims to make a positive difference
+        beyond the products we sell.
+      </p>
+    </div>
+
+    <div class="opportunities">
+
+      <div class="card">
+        <div class="icon">♻️</div>
+        <h3>Reuse & Trade-Ins</h3>
+        <p>
+          Our trade-in program gives pre-owned games and
+          devices another chance to be enjoyed, helping
+          reduce unnecessary waste.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎉</div>
+        <h3>Community Events</h3>
+        <p>
+          We hope to host gaming events, tournaments, and
+          community activities that bring local gamers
+          together.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📦</div>
+        <h3>Smarter Packaging</h3>
+        <p>
+          We aim to reduce excess packaging and explore
+          recyclable materials wherever practical.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>READY TO LEVEL UP?</h2>
+    <p>
+      At Pixel Vault, everyone deserves the opportunity
+      to learn, contribute, and grow. We want to build
+      a team that is as passionate about gaming as
+      our community is.
+    </p>
+  </section>
+
+  <footer>
+    <strong>PIXEL VAULT</strong>
+    <p>LEVEL UP YOUR PASSION.</p>
+    <p>© 2026 Pixel Vault. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
