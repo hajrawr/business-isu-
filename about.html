@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Pixel Vault</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#100B20;
+  --purple:#8B5CF6;
+  --lavender:#C084FC;
+  --violet:#4C1D95;
+  --white:#FFFFFF;
+  --grey:#D1D5DB;
+  --panel:#1B1230;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Roboto',sans-serif;
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* HEADER */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 7%;
+  background:rgba(16,11,32,.97);
+  border-bottom:1px solid rgba(192,132,252,.25);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:'Permanent Marker',cursive;
+  font-size:24px;
+}
+
+.logo svg {
+  width:48px;
+  height:42px;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+nav a {
+  color:var(--grey);
+  font-size:14px;
+  font-weight:700;
+  transition:.2s;
+}
+
+nav a:hover,
+nav a.current {
+  color:var(--lavender);
+}
+
+/* PAGE INTRO */
+
+.page-heading {
+  padding:100px 8% 85px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at top,var(--violet),var(--bg) 75%);
+}
+
+.eyebrow {
+  color:var(--lavender);
+  font-weight:900;
+  letter-spacing:4px;
+  font-size:13px;
+}
+
+.page-heading h1 {
+  font-size:clamp(42px,6vw,72px);
+  margin:18px 0;
+  line-height:1.1;
+  font-weight:900;
+}
+
+.page-heading h1 span {
+  color:var(--lavender);
+}
+
+.page-heading p {
+  max-width:700px;
+  margin:auto;
+  color:var(--grey);
+  font-size:18px;
+}
+
+/* MAIN CONTENT */
+
+.content {
+  max-width:1150px;
+  margin:auto;
+  padding:75px 7%;
+}
+
+.content-block {
+  margin-bottom:65px;
+}
+
+.content h2 {
+  color:var(--lavender);
+  font-size:32px;
+  margin-bottom:17px;
+}
+
+.content p {
+  color:var(--grey);
+  margin-bottom:17px;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:40px;
+  align-items:center;
+}
+
+/* STORY PANEL */
+
+.story-panel {
+  padding:35px;
+  background:linear-gradient(145deg,#28134D,#1B1230);
+  border:1px solid rgba(192,132,252,.3);
+  border-radius:16px;
+}
+
+.story-panel h3 {
+  color:var(--lavender);
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+.story-panel p {
+  font-size:15px;
+}
+
+/* VALUES */
+
+.values-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.value-card {
+  background:var(--panel);
+  border:1px solid rgba(192,132,252,.2);
+  border-radius:14px;
+  padding:28px;
+  transition:.25s;
+}
+
+.value-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--lavender);
+}
+
+.value-icon {
+  font-size:32px;
+  margin-bottom:15px;
+}
+
+.value-card h3 {
+  color:var(--lavender);
+  font-size:21px;
+  margin-bottom:10px;
+}
+
+.value-card p {
+  font-size:14px;
+}
+
+/* GOALS */
+
+.goals-list {
+  display:grid;
+  gap:15px;
+}
+
+.goal {
+  display:flex;
+  gap:18px;
+  padding:20px;
+  background:var(--panel);
+  border-radius:12px;
+  border-left:4px solid var(--purple);
+}
+
+.goal-number {
+  font-size:24px;
+  color:var(--lavender);
+  font-weight:900;
+}
+
+.goal p {
+  margin:0;
+}
+
+/* TEAM */
+
+.team-panel {
+  padding:35px;
+  border-radius:16px;
+  background:linear-gradient(120deg,var(--violet),#21103C);
+  text-align:center;
+}
+
+.team-panel h2 {
+  color:white;
+}
+
+.team-panel p {
+  color:#E9D5FF;
+}
+
+/* FOOTER */
+
+footer {
+  background:#090613;
+  text-align:center;
+  padding:40px 7%;
+  border-top:1px solid rgba(192,132,252,.2);
+  color:var(--grey);
+}
+
+footer strong {
+  color:var(--lavender);
+}
+
+footer p {
+  margin:5px;
+}
+
+@media(max-width:800px) {
+  .two-col {
+    grid-template-columns:1fr;
+  }
+
+  .values-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction:column;
+    gap:15px;
+  }
+
+  nav {
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav a {
+    font-size:12px;
+  }
+
+  .content {
+    padding:55px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<a href="index.html" class="logo">
+
+<svg viewBox="0 0 100 75" fill="none"
+xmlns="http://www.w3.org/2000/svg">
+
+<path d="M23 25 Q10 10 4 17 M77 25 Q90 10 96 17"
+stroke="#C084FC" stroke-width="4" stroke-linecap="round"/>
+
+<path d="M28 18 Q17 4 13 8 M72 18 Q83 4 87 8"
+stroke="#8B5CF6" stroke-width="3" stroke-linecap="round"/>
+
+<path d="M25 23 Q50 12 75 23 L87 49 Q91 64 77 65 L64 52 H36 L23 65 Q9 64 13 49 Z"
+fill="#8B5CF6" stroke="#C084FC" stroke-width="3"/>
+
+<path d="M32 36 V48 M26 42 H38"
+stroke="white" stroke-width="5" stroke-linecap="round"/>
+
+<circle cx="66" cy="37" r="4" fill="white"/>
+<circle cx="76" cy="47" r="4" fill="white"/>
+
+</svg>
+
+PIXEL VAULT
+
+</a>
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="about.html" class="current">ABOUT US</a>
+<a href="careers.html">CAREERS</a>
+<a href="media.html">ADVERTISEMENT & PITCH</a>
+</nav>
+
+</header>
+
+
+<!-- PAGE INTRO -->
+
+<section class="page-heading">
+
+<div class="eyebrow">
+BEHIND THE BRAND
+</div>
+
+<h1>
+MORE THAN JUST<br>
+<span>A GAME STORE.</span>
+</h1>
+
+<p>
+Discover the story, purpose and vision behind
+Pixel Vault — a destination created for gamers,
+collectors and fans.
+</p>
+
+</section>
+
+
+<main class="content">
+
+
+<!-- ORIGIN STORY -->
+
+<section class="content-block two-col">
+
+<div>
+
+<div class="eyebrow">HOW IT STARTED</div>
+
+<h2>OUR STORY</h2>
+
+<p>
+Pixel Vault was created from a simple idea:
+gaming is more than just playing. It is about
+discovering new worlds, connecting with others
+and collecting pieces of the stories that mean
+something to us.
+</p>
+
+<p>
+We imagined a store where customers could find
+their favourite video games, explore merchandise
+from popular franchises and discover collectibles
+they might not find elsewhere.
+</p>
+
+<p>
+Our concept combines a physical retail store
+with an online shopping experience, giving
+customers different ways to explore and shop.
+</p>
+
+</div>
+
+<div class="story-panel">
+
+<h3>WHY PIXEL VAULT?</h3>
+
+<p>
+<strong>PIXEL</strong> represents gaming,
+digital worlds and technology.
+</p>
+
+<p>
+<strong>VAULT</strong> represents valuable finds,
+treasured collections and hidden discoveries.
+</p>
+
+<p>
+Together, the name represents a destination
+for everything gaming and collecting.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- MISSION -->
+
+<section class="content-block">
+
+<div class="eyebrow">OUR PURPOSE</div>
+
+<h2>OUR MISSION</h2>
+
+<p>
+Our mission is to create an accessible and welcoming
+destination where gamers and collectors can discover
+products, explore their interests and connect with
+the communities behind their favourite franchises.
+</p>
+
+<p>
+We aim to provide variety, convenience and value
+while creating a shopping experience that celebrates
+gaming culture and creativity.
+</p>
+
+</section>
+
+
+<!-- VALUES -->
+
+<section class="content-block">
+
+<div class="eyebrow">WHAT WE BELIEVE IN</div>
+
+<h2>OUR VALUES</h2>
+
+<div class="values-grid">
+
+<div class="value-card">
+<div class="value-icon">🎮</div>
+<h3>COMMUNITY</h3>
+<p>
+Making every customer feel welcome,
+regardless of their experience or background.
+</p>
+</div>
+
+<div class="value-card">
+<div class="value-icon">💜</div>
+<h3>VARIETY</h3>
+<p>
+Offering a wide range of games, collectibles
+and officially licensed merchandise.
+</p>
+</div>
+
+<div class="value-card">
+<div class="value-icon">🔄</div>
+<h3>VALUE</h3>
+<p>
+Giving customers flexible ways to shop
+through our proposed trade-in program.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GOALS -->
+
+<section class="content-block">
+
+<div class="eyebrow">WHERE WE'RE HEADED</div>
+
+<h2>OUR GOALS</h2>
+
+<div class="goals-list">
+
+<div class="goal">
+<div class="goal-number">01</div>
+<p>
+Build a recognizable gaming and collectibles brand.
+</p>
+</div>
+
+<div class="goal">
+<div class="goal-number">02</div>
+<p>
+Offer both in-person and online shopping experiences.
+</p>
+</div>
+
+<div class="goal">
+<div class="goal-number">03</div>
+<p>
+Expand product variety and include lesser-known franchises.
+</p>
+</div>
+
+<div class="goal">
+<div class="goal-number">04</div>
+<p>
+Develop a customer-friendly trade-in program.
+</p>
+</div>
+
+<div class="goal">
+<div class="goal-number">05</div>
+<p>
+Create opportunities for young people interested in
+retail, business and technology.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TEAM -->
+
+<section class="content-block">
+
+<div class="team-panel">
+
+<div class="eyebrow">THE PEOPLE BEHIND THE IDEA</div>
+
+<h2>OUR TEAM</h2>
+
+<p>
+Pixel Vault is currently a student-developed
+business concept. Its proposed team would include
+management, retail associates, inventory coordinators
+and online store support.
+</p>
+
+<p>
+<strong>Founder:</strong> [Add your name]
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="logo" style="justify-content:center">
+🎮 PIXEL VAULT
+</div>
+
+<p><strong>LEVEL UP YOUR PASSION.</strong></p>
+
+<p>Games. Collectibles. Merchandise.</p>
+
+<p>Contact: [Add your business email]</p>
+
+<p>Social media: [Add your social links]</p>
+
+<p style="font-size:12px;margin-top:18px">
+Pixel Vault is a proposed student business concept.
+</p>
+
+<p style="font-size:12px">
+© 2026 Pixel Vault. All rights reserved.
+</p>
+
+</footer>
+
+</body>
+</html>
