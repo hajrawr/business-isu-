@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Vault | Level Up Your Passion</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100B20;
+  --purple: #8B5CF6;
+  --lavender: #C084FC;
+  --violet: #4C1D95;
+  --white: #FFFFFF;
+  --grey: #D1D5DB;
+  --panel: #1B1230;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 7%;
+  background: rgba(16,11,32,0.97);
+  border-bottom: 1px solid rgba(192,132,252,0.25);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.logo svg {
+  width: 48px;
+  height: 42px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--grey);
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+nav a:hover,
+nav a.current {
+  color: var(--lavender);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 80px 9%;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16,11,32,0.98),
+      rgba(16,11,32,0.78),
+      rgba(16,11,32,0.25)
+    ),
+    url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.eyebrow {
+  color: var(--lavender);
+  font-weight: 900;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.05;
+  margin: 20px 0;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--lavender);
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--grey);
+  max-width: 560px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  margin: 25px 10px 0 0;
+  border-radius: 7px;
+  background: var(--purple);
+  color: white;
+  font-weight: 900;
+  border: 1px solid var(--purple);
+  transition: 0.25s;
+}
+
+.btn:hover {
+  background: var(--lavender);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--lavender);
+}
+
+/* PRODUCT CATEGORIES */
+
+.section {
+  padding: 85px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 40px;
+  margin: 10px 0;
+}
+
+.section-title p {
+  color: var(--grey);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid rgba(192,132,252,0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--lavender);
+  box-shadow: 0 10px 30px rgba(139,92,246,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 22px;
+}
+
+.card h3 {
+  color: var(--lavender);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+/* TRADE-IN PROMOTION */
+
+.promo {
+  background: linear-gradient(120deg, #4C1D95, #28134D);
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.promo h2 {
+  font-size: clamp(27px, 4vw, 42px);
+}
+
+.promo p {
+  color: #E9D5FF;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #090613;
+  text-align: center;
+  padding: 40px 7%;
+  border-top: 1px solid rgba(192,132,252,0.2);
+  color: var(--grey);
+}
+
+footer strong {
+  color: var(--lavender);
+}
+
+footer p {
+  margin: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 530px;
+    padding: 60px 7%;
+  }
+
+  .section {
+    padding: 60px 6%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER AND LOGO -->
+
+<header>
+
+  <a href="index.html" class="logo">
+
+    <svg viewBox="0 0 100 75" fill="none"
+      xmlns="http://www.w3.org/2000/svg">
+
+      <path d="M23 25 Q10 10 4 17 M77 25 Q90 10 96 17"
+        stroke="#C084FC" stroke-width="4" stroke-linecap="round"/>
+
+      <path d="M28 18 Q17 4 13 8 M72 18 Q83 4 87 8"
+        stroke="#8B5CF6" stroke-width="3" stroke-linecap="round"/>
+
+      <path d="M25 23 Q50 12 75 23 L87 49 Q91 64 77 65 L64 52 H36 L23 65 Q9 64 13 49 Z"
+        fill="#8B5CF6" stroke="#C084FC" stroke-width="3"/>
+
+      <path d="M32 36 V48 M26 42 H38"
+        stroke="white" stroke-width="5" stroke-linecap="round"/>
+
+      <circle cx="66" cy="37" r="4" fill="white"/>
+      <circle cx="76" cy="47" r="4" fill="white"/>
+
+    </svg>
+
+    PIXEL VAULT
+
+  </a>
+
+  <nav>
+    <a href="index.html" class="current">HOME</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="careers.html">CAREERS</a>
+    <a href="media.html">ADVERTISEMENT & PITCH</a>
+  </nav>
+
+</header>
+
+
+<!-- MAIN HERO SECTION -->
+
+<main>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      WELCOME TO THE VAULT
+    </div>
+
+    <h1>
+      YOUR NEXT<br>
+      <span>FAVOURITE</span><br>
+      IS WAITING.
+    </h1>
+
+    <p>
+      Discover video games, collectibles and officially
+      licensed merchandise. Whether you're a casual
+      player or a dedicated collector, there's something
+      waiting for you.
+    </p>
+
+    <a href="#collections" class="btn">
+      EXPLORE THE COLLECTION
+    </a>
+
+    <a href="about.html" class="btn btn-outline">
+      OUR STORY
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- COLLECTIONS -->
+
+<section class="section" id="collections">
+
+  <div class="section-title">
+
+    <div class="eyebrow">
+      FIND YOUR NEXT FAVOURITE
+    </div>
+
+    <h2>EXPLORE THE VAULT</h2>
+
+    <p>
+      More than a game store. A place for every kind of fan.
+    </p>
+
+  </div>
+
+
+  <div class="cards">
+
+    <article class="card">
+
+      <img
+        src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=800&q=80"
+        alt="Video game controller">
+
+      <div class="card-content">
+
+        <h3>VIDEO GAMES</h3>
+
+        <p>
+          Explore games across popular consoles,
+          genres and franchises.
+        </p>
+
+      </div>
+
+    </article>
+
+
+    <article class="card">
+
+      <img
+        src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=800&q=80"
+        alt="Collectible figures">
+
+      <div class="card-content">
+
+        <h3>COLLECTIBLES</h3>
+
+        <p>
+          Find figures, display pieces and collectibles
+          worth showing off.
+        </p>
+
+      </div>
+
+    </article>
+
+
+    <article class="card">
+
+      <img
+        src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80"
+        alt="Anime merchandise">
+
+      <div class="card-content">
+
+        <h3>MERCHANDISE</h3>
+
+        <p>
+          Represent the shows, games and characters
+          you love.
+        </p>
+
+      </div>
+
+    </article>
+
+
+    <article class="card">
+
+      <img
+        src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80"
+        alt="Gaming setup">
+
+      <div class="card-content">
+
+        <h3>TRADE-INS</h3>
+
+        <p>
+          Trade eligible pre-owned games and devices
+          for store credit.
+        </p>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- TRADE-IN BANNER -->
+
+<section class="promo">
+
+  <h2>
+    YOUR OLD GAMES. YOUR NEXT ADVENTURE.
+  </h2>
+
+  <p>
+    Trade eligible pre-owned games and devices
+    for store credit towards something new.
+  </p>
+
+  <a href="about.html" class="btn">
+    DISCOVER PIXEL VAULT
+  </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="logo" style="justify-content:center">
+    🎮 PIXEL VAULT
+  </div>
+
+  <p>
+    <strong>LEVEL UP YOUR PASSION.</strong>
+  </p>
+
+  <p>
+    Games. Collectibles. Merchandise.
+  </p>
+
+  <p>
+    Contact: [Add your business email]
+  </p>
+
+  <p>
+    Social media: [Add your business social links]
+  </p>
+
+  <p style="font-size:12px;margin-top:18px">
+    Pixel Vault is a proposed student business concept.
+  </p>
+
+  <p style="font-size:12px">
+    © 2026 Pixel Vault. All rights reserved.
+  </p>
+
+</footer>
+
+</body>
+</html>
