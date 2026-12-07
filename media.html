@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advertisement & Pitch | Pixel Vault</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #100B20;
+      color: #FFFFFF;
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      background: #17102D;
+      border-bottom: 1px solid #4C1D95;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #C084FC;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 25px;
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 43px;
+      height: 43px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #D1D5DB;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #C084FC;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 8% 85px;
+      background:
+        radial-gradient(ellipse at top, #4C1D95 0%, #21113E 42%, #100B20 78%);
+    }
+
+    .eyebrow {
+      color: #C084FC;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: #C084FC;
+    }
+
+    .hero p {
+      color: #D1D5DB;
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .section {
+      padding: 75px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #B9B2C9;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .feature-card {
+      max-width: 900px;
+      margin: auto;
+      background: #1B1430;
+      border: 1px solid #4C1D95;
+      border-radius: 20px;
+      padding: 38px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      color: #C084FC;
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card p {
+      color: #D1D5DB;
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .media-placeholder {
+      background: #100B20;
+      border: 2px dashed #8051B8;
+      border-radius: 14px;
+      padding: 45px 20px;
+      margin: 25px 0;
+      color: #C084FC;
+    }
+
+    .media-placeholder p {
+      margin: 8px auto 0;
+      color: #AFA4C3;
+      font-size: 14px;
+    }
+
+    .link-button {
+      display: inline-block;
+      background: #8B5CF6;
+      color: white;
+      padding: 13px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .link-button:hover {
+      background: #A855F7;
+      transform: translateY(-2px);
+    }
+
+    .pitch-section {
+      background: #1B1430;
+    }
+
+    .pitch-details {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .detail {
+      background: #100B20;
+      border: 1px solid #39245C;
+      padding: 23px;
+      border-radius: 13px;
+    }
+
+    .detail h3 {
+      color: #C084FC;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .detail p {
+      color: #D1D5DB;
+      font-size: 14px;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 75px 8%;
+      background: linear-gradient(120deg, #4C1D95, #21113E);
+    }
+
+    .closing h2 {
+      font-size: 35px;
+      margin-bottom: 14px;
+    }
+
+    .closing p {
+      color: #E9D5FF;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #0B0715;
+      color: #A9A1B8;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #C084FC;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 17px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 75px 6%;
+      }
+
+      .section {
+        padding: 55px 6%;
+      }
+
+      .feature-card {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 23C10 23 7 31 5 43C4 51 10 54 15 49L23 41H41L49 49C54 54 60 51 59 43C57 31 54 23 46 23H18Z"
+          stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M19 29V39M14 34H24M43 32H43.1M49 38H49.1"
+          stroke="#C084FC" stroke-width="4" stroke-linecap="round"/>
+        <path d="M8 17C3 13 3 9 7 5M56 17C61 13 61 9 57 5"
+          stroke="#C084FC" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      PIXEL VAULT
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="media.html" class="active">Advertisement & Pitch</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">DISCOVER PIXEL VAULT</div>
+    <h1>SEE THE VISION. <span>HEAR THE PITCH.</span></h1>
+    <p>
+      Discover what makes Pixel Vault different through
+      our advertisement and investor presentation.
+      We're bringing gaming, collecting, and community
+      together in one place.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="eyebrow">OUR ADVERTISEMENT</div>
+      <h2>LEVEL UP YOUR PASSION.</h2>
+      <p>
+        Our advertisement introduces Pixel Vault and
+        highlights the products, experiences, and value
+        that make our business stand out.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📺</div>
+      <h3>Experience the Pixel Vault Ad</h3>
+      <p>
+        From your favourite games to collectibles and
+        merchandise, Pixel Vault has something for every
+        kind of gaming fan.
+      </p>
+
+      <div class="media-placeholder">
+        <div style="font-size: 40px;">🎮</div>
+        <strong>YOUR ADVERTISEMENT GOES HERE</strong>
+        <p>
+          Replace this space with your advertisement
+          image, video, or presentation link.
+        </p>
+      </div>
+
+      <!-- Replace the # below with your advertisement link -->
+      <a href="#" class="link-button">
+        View Our Advertisement
+      </a>
+    </div>
+  </section>
+
+  <section class="section pitch-section">
+    <div class="section-heading">
+      <div class="eyebrow">THE INVESTOR PRESENTATION</div>
+      <h2>A $25,000 Opportunity.</h2>
+      <p>
+        What if gaming could become more than a hobby?
+        Our pitch explains how a $25,000 investment
+        could help turn Pixel Vault into a growing business.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎤</div>
+      <h3>Meet the Vision Behind Pixel Vault</h3>
+      <p>
+        Our 2–3 minute investor pitch presents our business
+        idea, target market, products, competitors,
+        pricing strategy, and plans for the investment.
+      </p>
+
+      <div class="media-placeholder">
+        <div style="font-size: 40px;">▶️</div>
+        <strong>YOUR PITCH VIDEO GOES HERE</strong>
+        <p>
+          Add your recorded 2–3 minute pitch video
+          or a link to your presentation.
+        </p>
+      </div>
+
+      <!-- Replace the # below with your pitch video link -->
+      <a href="#" class="link-button">
+        Watch Our Investor Pitch
+      </a>
+    </div>
+
+    <div style="height: 35px;"></div>
+
+    <div class="pitch-details">
+
+      <div class="detail">
+        <h3>01. Our Business</h3>
+        <p>
+          Learn about Pixel Vault, our history,
+          and the reason behind our business idea.
+        </p>
+      </div>
+
+      <div class="detail">
+        <h3>02. Our Products</h3>
+        <p>
+          Explore physical video games, collectibles,
+          merchandise, and our trade-in system.
+        </p>
+      </div>
+
+      <div class="detail">
+        <h3>03. Our Market</h3>
+        <p>
+          Discover our target customers, competitors,
+          and what makes Pixel Vault different.
+        </p>
+      </div>
+
+      <div class="detail">
+        <h3>04. Our Investment</h3>
+        <p>
+          See how we plan to use the proposed $25,000
+          to support inventory, marketing, and business growth.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>THE NEXT LEVEL STARTS NOW.</h2>
+    <p>
+      Pixel Vault is built around a simple idea:
+      bringing people together through the games
+      and collectibles they love.
+      We're ready to level up.
+    </p>
+  </section>
+
+  <footer>
+    <strong>PIXEL VAULT</strong>
+    <p>LEVEL UP YOUR PASSION.</p>
+    <p>© 2026 Pixel Vault. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
