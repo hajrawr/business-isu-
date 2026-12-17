@@ -163,36 +163,67 @@ nav a.current {
   border-color: var(--lavender);
 }
 
-/* RESIDENT EVIL REQUIEM IMAGE ON THE MONITOR */
+/* RESIDENT EVIL REQUIEM MONITOR DISPLAY */
 
 .monitor-screen {
   position: absolute;
   z-index: 1;
+
   left: 36%;
   top: 18%;
   width: 31%;
   height: 39%;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   overflow: hidden;
-  background: #050505;
+  background: #100B20;
 
-  border: 4px solid #090611;
+  /* Remove the thick frame and let the artwork fill the display */
+  border: none;
+  border-radius: 2px;
+
+  /* Purple-blue screen glow */
   box-shadow:
-    0 0 15px rgba(139,92,246,0.35),
-    inset 0 0 15px rgba(0,0,0,0.8);
+    0 0 12px rgba(139,92,246,0.65),
+    0 0 28px rgba(79,70,229,0.45),
+    inset 0 0 18px rgba(139,92,246,0.18);
 }
 
 .monitor-screen img {
+  position: absolute;
+  inset: 0;
+
   width: 100%;
   height: 100%;
+
   display: block;
+
+  /* Fill the whole monitor instead of shrinking the artwork */
   object-fit: cover;
   object-position: center;
-  background: #050505;
+
+  /* Subtle purple-blue gaming colour grade */
+  filter:
+    saturate(1.15)
+    brightness(0.85)
+    contrast(1.08);
+}
+
+/* Purple-blue lighting over the game artwork */
+.monitor-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(139,92,246,0.30),
+      rgba(59,130,246,0.18),
+      rgba(76,29,149,0.30)
+    );
+
+  mix-blend-mode: screen;
 }
 
 /* PRODUCT CATEGORIES */
@@ -409,7 +440,7 @@ footer p {
 
 <section class="hero">
 
-  <!-- Resident Evil Requiem horizontal key artwork -->
+  <!-- Actual Resident Evil Requiem horizontal key artwork -->
   <div class="monitor-screen">
     <img
       src="https://variety.com/wp-content/uploads/2026/02/NintendoSwitch2_Resident-Evil-Requiem_KeyArt-Horizontal.png"
@@ -604,3 +635,5 @@ footer p {
 
 </body>
 </html>
+
+
