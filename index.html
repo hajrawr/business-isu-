@@ -97,7 +97,6 @@ nav a.current {
   align-items: center;
   padding: 80px 9%;
   position: relative;
-  overflow: hidden;
 
   background:
     linear-gradient(
@@ -164,102 +163,38 @@ nav a.current {
   border-color: var(--lavender);
 }
 
-/* RESIDENT EVIL REQUIEM-INSPIRED MONITOR DISPLAY */
+/* RESIDENT EVIL REQUIEM IMAGE ON THE MONITOR */
 
 .monitor-screen {
   position: absolute;
   z-index: 1;
-  left: 33.3%;
-  top: 15%;
-  width: 40%;
-  height: 50%;
-  overflow: hidden;
+
+  /* Position the image over the monitor in the background */
+  left: 36%;
+  top: 18%;
+  width: 31%;
+  height: 39%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  border: 5px solid rgba(12,8,23,0.95);
-  border-radius: 3px;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(8,7,18,0.97),
-      rgba(35,15,53,0.92),
-      rgba(12,8,25,0.98)
-    );
+
+  overflow: hidden;
+  background: #050505;
+
+  border: 4px solid #090611;
   box-shadow:
-    0 0 30px rgba(139,92,246,0.22),
-    inset 0 0 45px rgba(139,92,246,0.16);
+    0 0 15px rgba(139,92,246,0.35),
+    inset 0 0 15px rgba(0,0,0,0.8);
 }
 
-/* Cinematic purple atmosphere */
-
-.monitor-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      ellipse at 50% 65%,
-      rgba(139,92,246,0.35),
-      transparent 55%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 50%,
-      rgba(0,0,0,0.7)
-    );
-}
-
-/* Subtle screen texture */
-
-.monitor-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 3px,
-    rgba(255,255,255,0.025) 4px
-  );
-}
-
-.monitor-title {
-  position: relative;
-  z-index: 2;
-  padding: 15px;
-  text-shadow: 0 0 18px rgba(192,132,252,0.65);
-}
-
-.monitor-title .small-title {
-  color: #D8C5F5;
-  font-size: clamp(8px, 1vw, 13px);
-  letter-spacing: 5px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.monitor-title h2 {
-  font-family: 'Roboto', sans-serif;
-  font-size: clamp(19px, 3vw, 39px);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: 2px;
-  color: #FFFFFF;
-}
-
-.monitor-title h2 span {
-  color: #C084FC;
-}
-
-.monitor-title .monitor-caption {
-  margin-top: 16px;
-  color: #D1D5DB;
-  font-size: clamp(7px, 0.9vw, 11px);
-  letter-spacing: 3px;
-  font-weight: 500;
+.monitor-screen img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: #050505;
 }
 
 /* PRODUCT CATEGORIES */
@@ -416,7 +351,6 @@ footer p {
     top: 12%;
     width: 52%;
     height: 35%;
-    opacity: 0.55;
   }
 
   .section {
@@ -477,13 +411,11 @@ footer p {
 
 <section class="hero">
 
-  <!-- Custom monitor screen -->
+  <!-- Actual Resident Evil Requiem game logo image -->
   <div class="monitor-screen">
-    <div class="monitor-title">
-      <div class="small-title">SURVIVAL HORROR</div>
-      <h2>RESIDENT EVIL<br><span>REQUIEM</span></h2>
-      <div class="monitor-caption">A NEW NIGHTMARE AWAITS</div>
-    </div>
+    <img
+      src="https://www.residentevil.com/requiem/assets/images/common/logo/logo_w.webp"
+      alt="Resident Evil Requiem official game logo">
   </div>
 
   <div class="hero-content">
@@ -544,11 +476,14 @@ footer p {
         alt="Video game controller">
 
       <div class="card-content">
+
         <h3>VIDEO GAMES</h3>
+
         <p>
           Explore games across popular consoles,
           genres and franchises.
         </p>
+
       </div>
 
     </article>
@@ -560,11 +495,14 @@ footer p {
         alt="Collectible figures">
 
       <div class="card-content">
+
         <h3>COLLECTIBLES</h3>
+
         <p>
           Find figures, display pieces and collectibles
           worth showing off.
         </p>
+
       </div>
 
     </article>
@@ -576,11 +514,14 @@ footer p {
         alt="Anime merchandise">
 
       <div class="card-content">
+
         <h3>MERCHANDISE</h3>
+
         <p>
           Represent the shows, games and characters
           you love.
         </p>
+
       </div>
 
     </article>
@@ -592,11 +533,14 @@ footer p {
         alt="Gaming setup">
 
       <div class="card-content">
+
         <h3>TRADE-INS</h3>
+
         <p>
           Trade eligible pre-owned games and devices
           for store credit.
         </p>
+
       </div>
 
     </article>
@@ -662,4 +606,3 @@ footer p {
 
 </body>
 </html>
-
