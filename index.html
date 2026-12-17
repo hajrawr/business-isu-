@@ -163,29 +163,25 @@ nav a.current {
   border-color: var(--lavender);
 }
 
-/* RESIDENT EVIL REQUIEM MONITOR DISPLAY */
+/* RESIDENT EVIL REQUIEM - FULL MONITOR DISPLAY */
 
 .monitor-screen {
   position: absolute;
   z-index: 1;
 
+  /* Screen placement over the original gaming-room monitor */
   left: 36%;
   top: 18%;
   width: 31%;
   height: 39%;
 
   overflow: hidden;
-  background: #100B20;
 
-  /* Remove the thick frame and let the artwork fill the display */
+  /* Absolutely no added frame or background */
+  background: transparent;
   border: none;
-  border-radius: 2px;
-
-  /* Purple-blue screen glow */
-  box-shadow:
-    0 0 12px rgba(139,92,246,0.65),
-    0 0 28px rgba(79,70,229,0.45),
-    inset 0 0 18px rgba(139,92,246,0.18);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .monitor-screen img {
@@ -197,33 +193,25 @@ nav a.current {
 
   display: block;
 
-  /* Fill the whole monitor instead of shrinking the artwork */
-  object-fit: cover;
+  /* Stretch artwork across the entire monitor */
+  object-fit: fill;
   object-position: center;
 
   /* Subtle purple-blue gaming colour grade */
   filter:
-    saturate(1.15)
-    brightness(0.85)
-    contrast(1.08);
+    saturate(1.1)
+    brightness(0.9);
 }
 
-/* Purple-blue lighting over the game artwork */
+/* Colour overlay directly on the game artwork */
 .monitor-screen::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(139,92,246,0.30),
-      rgba(59,130,246,0.18),
-      rgba(76,29,149,0.30)
-    );
-
-  mix-blend-mode: screen;
+  background: rgba(91,75,210,0.20);
+  mix-blend-mode: color;
 }
 
 /* PRODUCT CATEGORIES */
