@@ -121,7 +121,7 @@
     }
 
     .feature-card {
-      max-width: 900px;
+      max-width: 1000px;
       margin: auto;
       background: #1B1430;
       border: 1px solid #4C1D95;
@@ -143,39 +143,49 @@
 
     .feature-card p {
       color: #D1D5DB;
-      max-width: 650px;
+      max-width: 750px;
       margin: 0 auto 22px;
     }
 
-    .media-placeholder {
-      background: #100B20;
-      border: 2px dashed #8051B8;
+    /* DIGITAL ADVERTISEMENT POSTER */
+
+    .ad-poster {
+      display: block;
+      width: 100%;
+      height: auto;
       border-radius: 14px;
-      padding: 45px 20px;
-      margin: 25px 0;
-      color: #C084FC;
+      margin: 30px auto 18px;
+      border: 1px solid #8051B8;
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
     }
 
-    .media-placeholder p {
-      margin: 8px auto 0;
+    .media-caption {
       color: #AFA4C3;
-      font-size: 14px;
+      font-size: 13px;
+      margin-bottom: 10px;
     }
 
-    .link-button {
-      display: inline-block;
-      background: #8B5CF6;
-      color: white;
-      padding: 13px 25px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: 0.2s;
+    /* EMBEDDED PITCH VIDEO */
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 850px;
+      margin: 30px auto 15px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 2px solid #8051B8;
+      background: #080510;
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
     }
 
-    .link-button:hover {
-      background: #A855F7;
-      transform: translateY(-2px);
+    .video-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .pitch-section {
@@ -260,6 +270,10 @@
       .feature-card {
         padding: 25px 18px;
       }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
     }
   </style>
 </head>
@@ -298,6 +312,8 @@
     </p>
   </section>
 
+  <!-- DIGITAL ADVERTISEMENT SECTION -->
+
   <section class="section">
     <div class="section-heading">
       <div class="eyebrow">OUR ADVERTISEMENT</div>
@@ -318,21 +334,19 @@
         kind of gaming fan.
       </p>
 
-      <div class="media-placeholder">
-        <div style="font-size: 40px;">🎮</div>
-        <strong>YOUR ADVERTISEMENT GOES HERE</strong>
-        <p>
-          Replace this space with your advertisement
-          image, video, or presentation link.
-        </p>
-      </div>
+      <img
+        src="pixel-vault-ad.png"
+        alt="Pixel Vault horizontal digital advertisement poster"
+        class="ad-poster"
+      >
 
-      <!-- Replace the # below with your advertisement link -->
-      <a href="#" class="link-button">
-        View Our Advertisement
-      </a>
+      <div class="media-caption">
+        The official Pixel Vault digital advertisement.
+      </div>
     </div>
   </section>
+
+  <!-- INVESTOR PITCH VIDEO SECTION -->
 
   <section class="section pitch-section">
     <div class="section-heading">
@@ -349,24 +363,24 @@
       <div class="feature-icon">🎤</div>
       <h3>Meet the Vision Behind Pixel Vault</h3>
       <p>
-        Our 2–3 minute investor pitch presents our business
-        idea, target market, products, competitors,
+        Our investor pitch presents our business idea,
+        target market, products, competitors,
         pricing strategy, and plans for the investment.
       </p>
 
-      <div class="media-placeholder">
-        <div style="font-size: 40px;">▶️</div>
-        <strong>YOUR PITCH VIDEO GOES HERE</strong>
-        <p>
-          Add your recorded 2–3 minute pitch video
-          or a link to your presentation.
-        </p>
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/_kpmlW9ul3U"
+          title="Pixel Vault Investor Pitch"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
       </div>
 
-      <!-- Replace the # below with your pitch video link -->
-      <a href="#" class="link-button">
-        Watch Our Investor Pitch
-      </a>
+      <div class="media-caption">
+        Watch the official Pixel Vault investor pitch.
+      </div>
     </div>
 
     <div style="height: 35px;"></div>
@@ -426,3 +440,4 @@
 
 </body>
 </html>
+
